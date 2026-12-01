@@ -442,76 +442,43 @@ main { overflow-x: clip; }
 </style>
 <style id="style-forum" media="not all">
 /* ==========================================================================
-   ESTÉTICA: foro antiguo, metal, Y2K
-   ÍNDICE
-   1. Tokens (metal, azul eléctrico, LCD)
-   2. Base y fondo
-   3. Barra de navegación y contador (HITS)
-   4. Migas de pan
-   5. Vista: inicio
-   6. Vistas comunes (hilos del foro)
-   7. Componente: tarjeta de proyecto
-   8. Componente: artículo
-   9. Pie de página
-   10. Transición entre vistas
-   11. Movimiento reducido
+   VERSIÓN 2000: interfaz de escritorio de finales de los 90 y principios
+   de los 2000 (Windows 2000 / Office 2000 / Mac OS 9). Sobria, sin ruido.
    ========================================================================== */
-
-@font-face {
-  font-family: "DSEG7 Classic";
-  src: url("https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-
-/* 1. TOKENS ---------------------------------------------------------------- */
 :root {
-  --bg: #0b0e14;
-  --steel: #c3c9d2;
-  --steel-lo: #8b93a0;
-  --ink: #10141b;
-  --ink-soft: #3b4452;
-  --edge: #4a5361;
-  --blue: #1a3f9e;
-  --blue-lo: #0a1f55;
-  --cyan: #67e3ff;
-  --lcd: #6bff9a;
-  --metal: linear-gradient(#fdfdfe, #cfd5de 48%, #aab2bf 52%, #d7dce4);
-  --blue-bar: linear-gradient(#4f86ff, #1f4bb8 50%, #12307a 52%, #1a3f9e);
-  --bevel: inset 1px 1px 0 rgba(255, 255, 255, 0.9), inset -1px -1px 0 rgba(0, 0, 0, 0.35);
-  --dx: 56px;
-  /* Tipografía inspirada en el rotulado de equipos Sony de los 80 y 90:
-     grotesca extendida para títulos, etiquetas en versalitas y dígitos de 7 segmentos. */
-  --font: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --display: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
-  --label: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --lcd-font: "DSEG7 Classic", "Courier New", monospace;
-  --code: "Courier New", ui-monospace, monospace;
+  --f-face: #d4d0c8;
+  --f-white: #ffffff;
+  --f-hi: #ffffff;
+  --f-sh: #808080;
+  --f-dk: #404040;
+  --f-blue-1: #0a246a;
+  --f-blue-2: #a6caf0;
+  --f-desk: #3a6ea5;
+  --f-link: #0000ee;
+  --f-ink: #000000;
+  --f-font: Tahoma, "MS Sans Serif", Verdana, Arial, sans-serif;
+  --f-bevel-out: inset -1px -1px var(--f-dk), inset 1px 1px var(--f-hi), inset -2px -2px var(--f-sh), inset 2px 2px var(--f-face);
+  --f-bevel-in: inset 1px 1px var(--f-sh), inset -1px -1px var(--f-hi), inset 2px 2px var(--f-dk), inset -2px -2px var(--f-face);
+  --f-title: linear-gradient(90deg, var(--f-blue-1), var(--f-blue-2));
+  --dx: 40px;
 }
-
-/* 2. BASE Y FONDO ---------------------------------------------------------- */
-*, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scrollbar-color: var(--steel-lo) var(--bg); }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  color: var(--steel);
-  font-family: var(--font);
-  font-size: 15px;
-  line-height: 1.5;
-  background:
-    radial-gradient(900px 500px at 85% -10%, rgba(63, 125, 255, 0.22), transparent 60%),
-    radial-gradient(700px 400px at -10% 30%, rgba(103, 227, 255, 0.1), transparent 60%),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
-    var(--bg);
+  padding: 0 0 24px;
+  color: var(--f-ink);
+  font: 12px/1.45 var(--f-font);
+  background: var(--f-desk);
 }
-::selection { background: #ff3da6; color: #fff; }
 a:focus-visible, summary:focus-visible, button:focus-visible {
-  outline: 2px solid var(--cyan);
+  outline: 1px dotted var(--f-ink);
   outline-offset: 2px;
 }
+::selection { background: var(--f-blue-1); color: #fff; }
 
-/* 3. BARRA DE NAVEGACIÓN Y CONTADOR ---------------------------------------- */
+/* Barra de menú */
 .nav {
   position: sticky;
   top: 0;
@@ -520,347 +487,318 @@ a:focus-visible, summary:focus-visible, button:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 8px 10px;
-  padding: 8px max(12px, calc((100% - 1000px) / 2));
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 1px, rgba(0, 0, 0, 0.05) 1px 3px),
-    linear-gradient(#e9edf2, #a9b1bd 55%, #8d95a2);
-  border-bottom: 2px solid #1b2230;
-  box-shadow: 0 2px 0 #5d6675, 0 6px 14px rgba(0, 0, 0, 0.5);
+  gap: 4px 8px;
+  padding: 3px 6px;
+  background: var(--f-face);
+  box-shadow: inset 0 -1px var(--f-sh);
 }
 .nav nav { flex: 1 1 auto; }
-.nav ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-}
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
 .nav a {
   display: block;
-  padding: 6px 12px;
-  color: var(--ink);
-  font-size: clamp(0.72rem, 3.3vw, 0.85rem);
-  font-weight: 700;
+  padding: 3px 10px;
+  color: var(--f-ink);
+  font-size: 12px;
   text-decoration: none;
   white-space: nowrap;
-  background: var(--metal);
-  border: 1px solid var(--edge);
-  border-radius: 4px;
-  box-shadow: var(--bevel);
+  border: 1px solid transparent;
 }
-.nav a:hover { background: linear-gradient(#fff, #dfe8ff 48%, #b7c8f5 52%, #e8efff); }
+.nav a:hover { border-color: var(--f-dk) var(--f-hi) var(--f-hi) var(--f-dk); background: var(--f-face); }
 .nav a[aria-current="page"] {
   color: #fff;
-  text-shadow: 0 -1px 0 var(--blue-lo);
-  background: var(--blue-bar);
-  border-color: var(--blue-lo);
-  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.5), inset -1px -1px 0 rgba(0, 0, 0, 0.4);
+  background: var(--f-title);
 }
 .visits {
-  padding: 3px 7px;
-  color: var(--lcd);
-  font: 700 0.75rem/1 var(--lcd-font);
-  letter-spacing: 0.1em;
-  text-shadow: 0 0 6px rgba(107, 255, 154, 0.7);
-  background: #04110a;
-  border: 1px solid #1b2230;
-  box-shadow: inset 1px 1px 3px #000, 0 1px 0 rgba(255, 255, 255, 0.7);
+  padding: 1px 6px;
+  color: var(--f-ink);
+  font: 11px/1.4 var(--f-font);
+  background: var(--f-white);
+  box-shadow: var(--f-bevel-in);
 }
-.visits::before { content: "HITS "; opacity: 0.55; font: 600 0.55rem var(--label); letter-spacing: 0.14em; }
+.visits::before { content: "Visitas: "; color: var(--f-sh); }
+.style-switch {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 2px 10px;
+  font: 12px var(--f-font);
+  color: var(--f-ink);
+  background: var(--f-face);
+  border: none;
+  box-shadow: var(--f-bevel-out);
+  cursor: pointer;
+}
+.style-switch:active { box-shadow: var(--f-bevel-in); }
 
-/* 4. MIGAS DE PAN ---------------------------------------------------------- */
+/* Ruta, como barra de dirección */
 .crumbs {
   max-width: 1000px;
-  margin: 0 auto;
-  padding: 10px 14px 0;
-  color: var(--steel-lo);
-  font: 0.75rem var(--label);
+  margin: 8px auto 0;
+  padding: 3px 8px;
+  color: var(--f-ink);
+  font: 11px var(--f-font);
+  background: var(--f-white);
+  box-shadow: var(--f-bevel-in);
 }
-main { max-width: 1000px; margin: 10px auto 0; padding: 0 12px; overflow-x: clip; }
+main { max-width: 1000px; margin: 8px auto 0; padding: 0 8px; overflow-x: clip; }
 
-/* 5. VISTA: INICIO --------------------------------------------------------- */
+/* Ventana de inicio */
 .hero {
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: clamp(36px, 9vh, 80px) 18px clamp(36px, 7vh, 64px);
-  background: linear-gradient(rgba(20, 27, 43, 0.84), rgba(10, 15, 26, 0.9));
-  border: 2px solid var(--edge);
-  border-radius: 6px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 30px rgba(0, 0, 0, 0.5);
+  padding: 40px 18px 36px;
+  background: var(--f-face);
+  box-shadow: var(--f-bevel-out);
+}
+.hero::before {
+  content: "room4am0k: Inicio";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  right: 3px;
+  height: 20px;
+  padding: 2px 6px;
+  color: #fff;
+  font: bold 12px/16px var(--f-font);
+  text-align: left;
+  background: var(--f-title);
 }
 .hero h1 {
   margin: 0;
   max-width: 100%;
   overflow-wrap: anywhere;
-  font-family: var(--display);
-  font-weight: 900;
-  font-size: clamp(2rem, 9.5vw, 5.6rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  background: linear-gradient(#fff 0%, #dfe5ee 38%, #7d8796 50%, #cfd6e1 52%, #f4f6fa 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 0 #000) drop-shadow(0 0 18px rgba(63, 125, 255, 0.55));
+  font: 700 clamp(1.9rem, 6.5vw, 3.2rem)/1.1 var(--f-font);
+  color: var(--f-blue-1);
 }
 .rotator { transition: opacity 0.4s ease; }
 .rotator.is-fading { opacity: 0; }
-.rotator[data-size="md"] { font-size: clamp(1.5rem, 7vw, 3.6rem); }
+.rotator[data-size="md"] { font-size: clamp(1.5rem, 5.5vw, 2.6rem); }
 
 .areas {
   list-style: none;
-  margin: clamp(28px, 6vh, 56px) 0 0;
+  margin: 26px 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 .areas li {
-  font: 700 clamp(0.62rem, 2.5vw, 0.9rem)/1.3 var(--label);
-  letter-spacing: 0.14em;
-  color: var(--cyan);
-  text-shadow: 0 0 8px rgba(103, 227, 255, 0.55);
+  font: 700 11px/1.3 var(--f-font);
+  letter-spacing: 0.08em;
+  color: var(--f-ink);
   opacity: 0;
-  transform: translateY(8px);
-  animation: cascade 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
-  animation-delay: calc(var(--i) * 140ms + 300ms);
+  transform: translateY(6px);
+  animation: cascade 0.6s ease forwards;
+  animation-delay: calc(var(--i) * 120ms + 300ms);
 }
-.areas li::before { content: "» "; color: var(--steel-lo); }
 @keyframes cascade { to { opacity: 1; transform: none; } }
 
 .status {
-  max-width: 42ch;
-  margin: clamp(24px, 5vh, 40px) 0 0;
-  color: var(--steel);
-  font: 0.9rem/1.5 var(--label);
+  max-width: 46ch;
+  margin: 22px 0 0;
+  font-size: 12px;
+  color: var(--f-ink);
   opacity: 0;
-  animation: cascade 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
-  animation-delay: 1100ms;
+  animation: cascade 0.6s ease forwards;
+  animation-delay: 1000ms;
 }
-.status::before { content: "> "; color: var(--lcd); }
-.status::after { content: "_"; color: var(--lcd); animation: blink 1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
 
-.portfolio { width: 100%; max-width: 380px; margin-top: 22px; text-align: left; }
+.portfolio { width: 100%; max-width: 300px; margin-top: 18px; text-align: left; }
 .portfolio > summary {
   display: flex;
   justify-content: space-between;
-  padding: 8px 14px;
-  color: var(--ink);
-  font-size: 0.85rem;
-  font-weight: 700;
+  align-items: center;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--f-ink);
   list-style: none;
   cursor: pointer;
-  background: var(--metal);
-  border: 1px solid var(--edge);
-  border-radius: 4px;
-  box-shadow: var(--bevel);
+  background: var(--f-face);
+  box-shadow: var(--f-bevel-out);
 }
 .portfolio > summary::-webkit-details-marker { display: none; }
-.portfolio > summary::after { content: "[+]"; font-family: var(--label); color: var(--blue); }
-.portfolio[open] > summary::after { content: "[\2212]"; }
+.portfolio > summary::after { content: "+"; font-weight: 700; }
+.portfolio[open] > summary::after { content: "-"; }
+.portfolio > summary:active { box-shadow: var(--f-bevel-in); }
 .portfolio-body {
-  margin-top: 6px;
-  padding: 12px;
-  color: var(--lcd);
-  font: 0.85rem var(--label);
+  margin-top: 4px;
+  padding: 10px;
   text-align: center;
-  background: #04110a;
-  border: 1px solid #1b2230;
-  box-shadow: inset 1px 1px 4px #000;
+  color: var(--f-ink);
+  background: var(--f-white);
+  box-shadow: var(--f-bevel-in);
 }
 .portfolio-body p { margin: 0; }
 
-/* 6. VISTAS COMUNES (HILOS DEL FORO) --------------------------------------- */
+/* Ventanas de sección */
 .page {
   overflow: hidden;
-  color: var(--ink);
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0 1px, rgba(0, 0, 0, 0.03) 1px 3px),
-    linear-gradient(#eef1f5, #c3c9d2);
-  border: 2px solid var(--edge);
-  border-radius: 6px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  background: var(--f-face);
+  box-shadow: var(--f-bevel-out);
+  padding: 3px;
 }
 .back {
-  display: block;
-  padding: 8px 14px;
-  color: var(--blue);
-  font-size: 0.8rem;
-  font-weight: 700;
+  display: inline-block;
+  margin: 6px 0 4px 6px;
+  padding: 2px 12px;
+  color: var(--f-ink);
+  font-size: 12px;
   text-decoration: none;
-  background: #dfe4ea;
-  border-bottom: 1px solid var(--steel-lo);
+  background: var(--f-face);
+  box-shadow: var(--f-bevel-out);
 }
 .back::before { content: "« "; }
-.back:hover { text-decoration: underline; }
+.back:active { box-shadow: var(--f-bevel-in); }
 .page > header {
-  padding: 14px 16px;
+  padding: 3px 6px;
   color: #fff;
-  background: var(--blue-bar);
-  border-bottom: 2px solid var(--blue-lo);
+  background: var(--f-title);
 }
 .page-title {
   margin: 0;
-  font-family: var(--display);
-  font-size: clamp(1.4rem, 6vw, 2.2rem);
-  line-height: 1.15;
-  text-shadow: 0 2px 0 var(--blue-lo);
+  font: bold 13px/18px var(--f-font);
   outline: none;
 }
-.page-lead { margin: 4px 0 0; color: #cfe0ff; font-size: 0.9rem; }
-.page-body { padding: clamp(14px, 3vw, 24px); }
-.empty { margin: 0; color: var(--ink-soft); font: 0.9rem var(--label); }
+.page-lead { margin: 0; font-size: 12px; color: #fff; }
+.page-body { padding: 12px; }
+.empty { margin: 0; color: var(--f-ink); }
 
-/* 7. COMPONENTE: TARJETA DE PROYECTO --------------------------------------- */
+/* Tarjetas de proyecto */
 .projects {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
 }
 .card {
   display: flex;
   flex-direction: column;
   height: 100%;
-  color: var(--ink);
-  background: #fff;
-  border: 1px solid var(--edge);
-  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+  background: var(--f-face);
+  box-shadow: var(--f-bevel-out);
+  padding: 3px;
 }
 .card-meta {
   margin: 0;
-  padding: 5px 10px;
+  padding: 2px 6px;
   color: #fff;
-  font: 700 0.72rem var(--label);
-  letter-spacing: 0.08em;
-  background: var(--blue-bar);
+  font-size: 11px;
+  background: var(--f-title);
 }
-.card-title { margin: 0; padding: 12px 12px 6px; font-family: var(--display); font-size: 1.05rem; }
-.card-summary { margin: 0; padding: 0 12px 12px; color: var(--ink-soft); font-size: 0.9rem; }
-.tags { list-style: none; margin: 0; padding: 0 12px 12px; display: flex; flex-wrap: wrap; gap: 6px; }
-.tags li { padding: 2px 8px; color: var(--ink); font-size: 0.72rem; background: #e4e8ee; border: 1px solid var(--steel-lo); }
-.card-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: auto; padding: 0 12px 12px; }
-.card-links a { color: var(--blue); font-size: 0.9rem; font-weight: 700; }
+.card-title { margin: 0; padding: 8px 6px 4px; font: bold 13px var(--f-font); }
+.card-summary { margin: 0; padding: 0 6px 8px; color: var(--f-ink); }
+.tags { list-style: none; margin: 0; padding: 0 6px 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+.tags li {
+  padding: 0 6px;
+  font-size: 11px;
+  background: var(--f-white);
+  box-shadow: var(--f-bevel-in);
+}
+.card-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; padding: 0 6px 8px; }
+.card-links a { color: var(--f-link); text-decoration: underline; font-size: 12px; }
 
-/* 8. COMPONENTE: ARTÍCULO -------------------------------------------------- */
+/* Artículos */
 .howto {
-  margin-bottom: 10px;
-  background: #fff;
-  border: 1px solid var(--edge);
-  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+  margin-bottom: 8px;
+  background: var(--f-face);
+  box-shadow: var(--f-bevel-out);
+  padding: 3px;
 }
 .howto > summary {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: 4px 10px;
-  padding: 10px 12px;
-  color: var(--ink);
+  padding: 4px 8px;
   list-style: none;
   cursor: pointer;
-  background: var(--metal);
+  background: var(--f-face);
 }
 .howto > summary::-webkit-details-marker { display: none; }
-.howto > summary::after { content: "[+]"; margin-left: auto; color: var(--blue); font: 700 0.8rem var(--label); }
-.howto[open] > summary { border-bottom: 1px solid var(--edge); }
-.howto[open] > summary::after { content: "[\2212]"; }
-.howto-num {
-  padding: 1px 6px;
-  color: var(--lcd);
-  font: 700 0.72rem var(--label);
-  background: #04110a;
-  border: 1px solid #1b2230;
+.howto > summary::after { content: "+"; margin-left: auto; font-weight: 700; }
+.howto[open] > summary::after { content: "-"; }
+.howto-num { color: var(--f-sh); font-size: 11px; }
+.howto-title { font: bold 13px var(--f-font); }
+.howto-summary { flex-basis: 100%; color: var(--f-ink); font-size: 12px; }
+.article {
+  margin-top: 3px;
+  max-width: 72ch;
+  padding: 12px 14px 14px;
+  color: var(--f-ink);
+  background: var(--f-white);
+  box-shadow: var(--f-bevel-in);
+  font-size: 13px;
+  line-height: 1.6;
 }
-.howto-title { font-family: var(--display); font-size: clamp(1rem, 3.8vw, 1.25rem); line-height: 1.25; }
-.howto-summary { flex-basis: 100%; color: var(--ink-soft); font-size: 0.85rem; }
-
-.article { max-width: 72ch; padding: 14px 16px 20px; color: var(--ink); font-size: clamp(0.95rem, 2.6vw, 1rem); line-height: 1.7; }
-.article p { margin: 0 0 1em; }
+.article p { margin: 0 0 0.9em; }
 .article h3 {
-  margin: 1.6em 0 0.5em;
-  padding-bottom: 4px;
-  color: var(--blue-lo);
-  font-family: var(--display);
-  font-size: 1.05rem;
-  border-bottom: 2px solid var(--blue);
+  margin: 1.4em 0 0.4em;
+  font: bold 13px var(--f-font);
+  color: var(--f-blue-1);
+  border-bottom: 1px solid var(--f-sh);
+  padding-bottom: 2px;
 }
-.article-list { margin: 0 0 1.2em; padding-left: 1.3em; }
-.article-list li { margin-bottom: 0.5em; }
+.article-list { margin: 0 0 1em; padding-left: 1.4em; }
+.article-list li { margin-bottom: 0.4em; }
 
-.prompt { margin: 1.2em 0; background: #04110a; border: 1px solid #1b2230; box-shadow: inset 1px 1px 4px #000; }
-.prompt-bar { display: flex; justify-content: flex-end; padding: 8px 10px 0; }
+.prompt { margin: 1em 0; padding: 3px; background: var(--f-face); box-shadow: var(--f-bevel-out); }
+.prompt-bar { display: flex; justify-content: flex-end; padding: 2px 2px 3px; }
 .copy {
-  padding: 3px 12px;
-  color: var(--ink);
-  font: 700 0.75rem var(--font);
+  padding: 2px 12px;
+  font: 12px var(--f-font);
+  color: var(--f-ink);
+  background: var(--f-face);
+  border: none;
+  box-shadow: var(--f-bevel-out);
   cursor: pointer;
-  background: var(--metal);
-  border: 1px solid var(--edge);
-  border-radius: 3px;
-  box-shadow: var(--bevel);
 }
+.copy:active { box-shadow: var(--f-bevel-in); }
 .prompt pre {
   margin: 0;
-  padding: 10px 14px 16px;
-  color: var(--lcd);
-  font: 0.8rem/1.6 var(--code);
+  padding: 8px 10px;
+  font: 12px/1.5 "Courier New", ui-monospace, monospace;
+  color: var(--f-ink);
+  background: var(--f-white);
+  box-shadow: var(--f-bevel-in);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-/* 9. PIE DE PÁGINA --------------------------------------------------------- */
+/* Pie */
 .footer {
   max-width: 1000px;
-  margin: 18px auto 0;
-  padding: 16px 14px 28px;
-  color: var(--steel-lo);
-  font: 0.72rem/1.6 var(--label);
+  margin: 14px auto 0;
+  padding: 8px;
+  font-size: 11px;
   text-align: center;
-  border-top: 1px solid #2a3344;
+  color: var(--f-ink);
+  background: var(--f-face);
+  box-shadow: var(--f-bevel-out);
 }
 .footer p { margin: 0; }
 
-/* 10. TRANSICIÓN ENTRE VISTAS ----------------------------------------------
-   Si avanzas en la barra, la vista actual sale a la izquierda y la nueva
-   entra desde la derecha; si vuelves, es al revés. */
-.is-leaving { animation: view-out 0.24s cubic-bezier(0.4, 0, 1, 1) forwards; }
-.is-entering { animation: view-in 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
-.is-entering .page-title { animation: title-in 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+/* Transiciones entre vistas */
+.is-leaving { animation: view-out 0.24s ease-in forwards; }
+.is-entering { animation: view-in 0.4s ease both; }
+.is-entering .page-title { animation: title-in 0.5s ease both; }
 @keyframes view-out { to { opacity: 0; transform: translateX(calc(var(--dx) * -1 * var(--dir, 1))); } }
 @keyframes view-in { from { opacity: 0; transform: translateX(calc(var(--dx) * 0.45 * var(--dir, 1))); } }
 @keyframes title-in { from { opacity: 0; transform: translateX(calc(var(--dx) * var(--dir, 1))); } }
 
-/* 10b. RÓTULOS ESTILO SONY ---------------------------------------------------
-   Títulos en grotesca extendida; etiquetas en mayúsculas con espaciado amplio. */
-.hero h1, .page-title, .card-title, .howto-title, .article h3 { font-stretch: 125%; }
-.page-title, .card-title, .howto-title, .article h3 { font-weight: 800; }
-.nav a { font-stretch: 108%; }
-.crumbs, .areas li, .card-meta, .howto-num, .footer, .visits::before {
-  font-stretch: 112%;
-  text-transform: uppercase;
-}
-.crumbs, .footer { letter-spacing: 0.12em; }
-.status, .portfolio-body, .empty { font-stretch: 108%; }
-
-/* 11. MOVIMIENTO REDUCIDO -------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .areas li, .status { opacity: 1; transform: none; animation: none; }
-  .status::after { animation: none; }
   .is-leaving, .is-entering, .is-entering .page-title { animation: none; }
+}
+@media (min-width: 1100px) {
+  .nav a { font-size: 13px; }
 }
 </style>
 <style id="style-switch-css">
@@ -997,4 +935,365 @@ main { max-width: 1000px; margin: 10px auto 0; padding: 0 12px; overflow-x: clip
 
   /* Artículos de "¿Por qué, qué?" (mismo formato que HOWTOS). */
   const WHYS = [
-    {
+  {
+    "number": 1,
+    "title": "SAYET: programar pensando, no escribiendo sintaxis",
+    "summary": "Qué es SAYET, cómo la uso para programar con IA sin escribir sintaxis, y qué me exige como programador.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "SAYET es como programo ahora. Se dice \"say it\". Yo digo qué quiero y la IA lo escribe en código."
+      },
+      {
+        "type": "p",
+        "text": "El vibecoding pide algo, acepta lo que sale y revisa poco. SAYET define cómo se comporta cada parte, en qué orden y con qué reglas. Si el resultado sale mal, la responsabilidad queda en mí."
+      },
+      {
+        "type": "p",
+        "text": "Escribir sintaxis me distrae de lo importante. Cuando pienso en el punto y coma o en cómo se abre un archivo, pierdo el hilo de lo que tiene que hacer el programa. Con SAYET pienso en las figuras del problema: qué entra, qué sale y qué puede fallar."
+      },
+      {
+        "type": "h",
+        "text": "Lo que me exige"
+      },
+      {
+        "type": "p",
+        "text": "Si la IA escribe el código, tengo que entender lo que escribió. Eso significa leer la documentación de las librerías, conocer hasta dónde llega la infraestructura donde corre y cómo se despliega. Si algo no lo entiendo, lo investigo o lo pregunto antes de seguir."
+      },
+      {
+        "type": "p",
+        "text": "También me exige precisión. Una instrucción ambigua produce un programa ambiguo, y eso después no se arregla con más prompts. Escribo las instrucciones como lógica, con pasos, reglas y casos. Si algo admite dos interpretaciones, la IA me pregunta antes de elegir una."
+      },
+      {
+        "type": "p",
+        "text": "La IA hace lo que le pido y nada más. Si agrega una función que nadie pidió, cambia un error lógico o rellena un hueco sin avisar, lo señala y espera mi decisión. Si hay un hueco, lo resuelve con la opción más simple y lo declara."
+      },
+      {
+        "type": "h",
+        "text": "Por qué el nombre"
+      },
+      {
+        "type": "p",
+        "text": "La idea es decir lo que quiero y que se haga. De ahí sale el nombre. Seguir escribiendo código a mano me parece innecesario."
+      },
+      {
+        "type": "p",
+        "text": "En este sitio voy a mostrar cómo lo aplico en proyectos concretos, con los resultados buenos y los malos."
+      }
+    ]
+  }
+];
+
+  /* Contador de visitas. Cuenta cada carga de la página.
+     Namespace y key se eligen libremente; el servicio los crea la primera vez. */
+  const VISIT_COUNTER = { namespace: "room4am0k", key: "visits" };
+
+  /* Nombre rotativo del inicio. El tiempo está en milisegundos. */
+  const ROTATION = [
+    { text: "Diego Pacheco", size: "md", ms: 15000 },
+    { text: "room4am0k", size: "lg", ms: 7000 },
+    { text: "diewowowi", size: "md", ms: 7000 }
+  ];
+
+
+  /* 2. UTILIDADES ------------------------------------------------------- */
+
+  /** Crea un elemento: el({ tag, cls, text, attrs }, ...hijos). Ignora hijos nulos. */
+  function el(tag, options = {}, ...children) {
+    const node = document.createElement(tag);
+    if (options.cls) node.className = options.cls;
+    if (options.text) node.textContent = options.text;
+    Object.entries(options.attrs || {}).forEach(([k, v]) => node.setAttribute(k, v));
+    children.forEach((child) => { if (child) node.append(child); });
+    return node;
+  }
+
+  /** Copia texto al portapapeles, con respaldo para navegadores que no lo soportan. */
+  function copyText(text, button) {
+    const done = () => {
+      button.textContent = "Copiado";
+      setTimeout(() => { button.textContent = "Copiar"; }, 1800);
+    };
+    const fallback = () => {
+      const box = el("textarea", { attrs: { readonly: "" } });
+      box.value = text;
+      box.style.cssText = "position:fixed;opacity:0";
+      document.body.append(box);
+      box.select();
+      try { if (document.execCommand("copy")) done(); } catch (e) { /* sin acción */ }
+      box.remove();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* 3. RENDER: PROYECTOS ------------------------------------------------ */
+
+  function createCard(project) {
+    const card = el("article", { cls: "card" });
+    card.append(
+      el("p", { cls: "card-meta", text: [project.year, project.status].filter(Boolean).join(" · ") }),
+      el("h2", { cls: "card-title", text: project.title })
+    );
+    if (project.summary) {
+      card.append(el("p", { cls: "card-summary", text: project.summary }));
+    }
+    if (project.tags && project.tags.length) {
+      const tags = el("ul", { cls: "tags" });
+      project.tags.forEach((tag) => tags.append(el("li", { text: tag })));
+      card.append(tags);
+    }
+    if (project.links && project.links.length) {
+      const links = el("div", { cls: "card-links" });
+      project.links.forEach((link) => {
+        links.append(el("a", {
+          text: link.label,
+          attrs: { href: link.href, target: "_blank", rel: "noopener noreferrer" }
+        }));
+      });
+      card.append(links);
+    }
+    return card;
+  }
+
+  function renderProjects(root) {
+    root.replaceChildren();
+    if (!PROJECTS.length) {
+      root.append(el("p", { cls: "empty", text: "Todavía no hay proyectos publicados." }));
+      return;
+    }
+    const list = el("ul", { cls: "projects" });
+    PROJECTS.forEach((project) => list.append(el("li", {}, createCard(project))));
+    root.append(list);
+  }
+
+  /* 4. RENDER: ARTÍCULOS ------------------------------------------------ */
+
+  function createBlock(block) {
+    switch (block.type) {
+      case "h":
+        return el("h3", { text: block.text });
+      case "ul":
+      case "ol": {
+        const list = el(block.type, { cls: "article-list" });
+        block.items.forEach((item) => list.append(el("li", { text: item })));
+        return list;
+      }
+      case "prompt": {
+        const button = el("button", { cls: "copy", text: "Copiar", attrs: { type: "button" } });
+        button.addEventListener("click", () => copyText(block.text, button));
+        return el("div", { cls: "prompt" },
+          el("div", { cls: "prompt-bar" }, button),
+          el("pre", { text: block.text })
+        );
+      }
+      default:
+        return el("p", { text: block.text });
+    }
+  }
+
+  /** Renderiza una lista de artículos como elementos desplegables (cerrados). */
+  function renderArticles(root, articles, emptyText) {
+    root.replaceChildren();
+    if (!articles.length) {
+      root.append(el("p", { cls: "empty", text: emptyText }));
+      return;
+    }
+    articles.forEach((item) => {
+      const body = el("div", { cls: "article" });
+      item.blocks.forEach((block) => body.append(createBlock(block)));
+
+      root.append(el("details", { cls: "howto" },
+        el("summary", {},
+          el("span", { cls: "howto-num", text: `#${item.number}` }),
+          el("span", { cls: "howto-title", text: item.title }),
+          item.summary ? el("span", { cls: "howto-summary", text: item.summary }) : null
+        ),
+        body
+      ));
+    });
+  }
+
+  /* 5. ROUTER ----------------------------------------------------------- */
+
+  const DEFAULT_VIEW = "inicio";
+  const VIEW_TITLES = {
+    inicio: "room4am0k",
+    proyectos: "Proyectos | room4am0k",
+    como: "¿Cómo hacerlo? | room4am0k",
+    porque: "¿Por qué, qué? | room4am0k"
+  };
+  const VIEW_ORDER = ["inicio", "proyectos", "como", "porque"];
+  const LEAVE_MS = 240; /* debe coincidir con la duración de view-out en el CSS */
+
+  const views = document.querySelectorAll("[data-view]");
+  const navLinks = document.querySelectorAll("[data-link]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let activeView = null;
+  let transitionId = 0;
+
+  function currentViewName() {
+    const name = location.hash.slice(1);
+    return VIEW_TITLES[name] ? name : DEFAULT_VIEW;
+  }
+
+  function updateChrome(name) {
+    navLinks.forEach((link) => {
+      if (link.dataset.link === name) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+    document.title = VIEW_TITLES[name];
+    const label = name === DEFAULT_VIEW ? "Inicio" : VIEW_TITLES[name].split(" | ")[0];
+    document.getElementById("crumbs").textContent = "room4am0k » " + label;
+  }
+
+  /** Muestra la vista indicada y, si corresponde, lleva el foco a su título. */
+  function revealView(next, moveFocus) {
+    views.forEach((view) => {
+      view.hidden = view !== next;
+      view.classList.remove("is-leaving", "is-entering");
+    });
+    window.scrollTo({ top: 0, behavior: "auto" });
+    if (!reduceMotion.matches) next.classList.add("is-entering");
+    if (moveFocus && next.dataset.view !== DEFAULT_VIEW) {
+      const heading = next.querySelector(".page-title");
+      if (heading) heading.focus({ preventScroll: true });
+    }
+  }
+
+  function showView(name, moveFocus) {
+    const next = document.querySelector(`[data-view="${name}"]`);
+    const prev = activeView;
+    if (prev === next) return;
+
+    const id = ++transitionId;
+    updateChrome(name);
+    activeView = next;
+
+    if (!prev || reduceMotion.matches) {
+      revealView(next, moveFocus);
+      return;
+    }
+
+    const forward = VIEW_ORDER.indexOf(name) > VIEW_ORDER.indexOf(prev.dataset.view);
+    document.documentElement.style.setProperty("--dir", forward ? 1 : -1);
+    prev.classList.add("is-leaving");
+    setTimeout(() => {
+      if (id === transitionId) revealView(next, moveFocus);
+    }, LEAVE_MS);
+  }
+
+  /* Clic en un enlace interno: cambia la vista directamente, sin depender
+     de que el navegador (o la vista previa) actualice la dirección. */
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const name = link.getAttribute("href").slice(1);
+    if (!VIEW_TITLES[name]) return;
+    event.preventDefault();
+    try { history.pushState(null, "", "#" + name); } catch (e) { /* sin historial */ }
+    showView(name, name !== DEFAULT_VIEW);
+  });
+
+  /* Botón atrás y adelante del navegador */
+  window.addEventListener("popstate", () => showView(currentViewName(), true));
+
+  const nav = document.getElementById("nav");
+  function onScroll() { nav.classList.toggle("is-scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* 6. INICIO ----------------------------------------------------------- */
+
+  /** Nombre rotativo: empieza por "Diego Pacheco" y sigue el orden de ROTATION. */
+  function startRotator(heading) {
+    const FADE_MS = 400;
+    let index = 0;
+    heading.textContent = ROTATION[0].text;
+    heading.dataset.size = ROTATION[0].size;
+
+    function schedule() {
+      setTimeout(() => {
+        const next = (index + 1) % ROTATION.length;
+        heading.classList.add("is-fading");
+        setTimeout(() => {
+          index = next;
+          heading.textContent = ROTATION[index].text;
+          heading.dataset.size = ROTATION[index].size;
+          heading.classList.remove("is-fading");
+          schedule();
+        }, reduceMotion.matches ? 0 : FADE_MS);
+      }, ROTATION[index].ms);
+    }
+    schedule();
+  }
+
+  /** Fecha de actualización formateada en GMT-3. */
+  function renderLastUpdate() {
+    const node = document.getElementById("last-update");
+    node.dateTime = LAST_UPDATED;
+    node.textContent = new Intl.DateTimeFormat("es", {
+      timeZone: "Etc/GMT+3",
+      dateStyle: "long",
+      timeStyle: "short"
+    }).format(new Date(LAST_UPDATED)) + " (GMT-3)";
+  }
+
+  /** Suma una visita y muestra el total. Si el servicio no responde, el contador queda oculto. */
+  async function countVisit() {
+    const node = document.getElementById("visits");
+    try {
+      const url = `https://abacus.jasoncameron.dev/hit/${VISIT_COUNTER.namespace}/${VISIT_COUNTER.key}`;
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(response.status);
+      const data = await response.json();
+      node.textContent = Number(data.value).toLocaleString("es");
+      node.hidden = false;
+    } catch (error) {
+      node.hidden = true;
+    }
+  }
+
+
+  /* Interruptor de versión: Apple (por defecto) o foro antiguo. Se recuerda en este navegador. */
+  const STYLE_KEY = "room4am0k-estilo";
+  const appleStyle = document.getElementById("style-apple");
+  const forumStyle = document.getElementById("style-forum");
+  const styleSwitch = document.getElementById("style-switch");
+
+  function applyStyle(name) {
+    const isForum = name === "forum";
+    appleStyle.media = isForum ? "not all" : "all";
+    forumStyle.media = isForum ? "all" : "not all";
+    styleSwitch.textContent = isForum ? "Apple" : "2000";
+    styleSwitch.setAttribute("aria-label", isForum ? "Cambiar al estilo Apple" : "Cambiar a la versión 2000");
+    styleSwitch.setAttribute("aria-pressed", String(isForum));
+  }
+
+  function initStyleSwitch() {
+    let saved = "apple";
+    try { saved = localStorage.getItem(STYLE_KEY) || "apple"; } catch (e) { /* sin almacenamiento */ }
+    applyStyle(saved);
+    styleSwitch.addEventListener("click", () => {
+      const next = forumStyle.media === "all" ? "apple" : "forum";
+      applyStyle(next);
+      try { localStorage.setItem(STYLE_KEY, next); } catch (e) { /* sin almacenamiento */ }
+    });
+  }
+
+  initStyleSwitch();
+  startRotator(document.getElementById("rotator"));
+  countVisit();
+  renderProjects(document.getElementById("projects-root"));
+  renderArticles(document.getElementById("howtos-root"), HOWTOS, "Todavía no hay artículos aquí.");
+  renderArticles(document.getElementById("whys-root"), WHYS, "Todavía no hay artículos aquí.");
+  renderLastUpdate();
+  showView(currentViewName(), false);
+  onScroll();
+})();
+</script>
+
+</body>
+</html>
